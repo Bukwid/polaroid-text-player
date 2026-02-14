@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JVKE - Her Polaroid</title>
+    <style>
+        :root {
+            --bg-color: #e0e0e0;
+            --card-white: #000000;
+        }
+
+        body {
+            background-color: #f0ebe3; /* A warm, paper-like cream */
+            background-image: 
+                linear-gradient(rgba(0,0,0,0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,0,0,0.05) 1px, transparent 1px);
+            background-size: 30px 30px; /* Size of the grid squares */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Montserrat', 'Arial Black', sans-serif;
+        }
+
+        /* The Polaroid Frame */
+        .polaroid {
+            background: var(--card-white);
+            padding: 15px 15px 40px 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            transform: rotate(-1deg);
+            width: 320px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .polaroid:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        /* The Image Area (The Mask) */
+        #photo-area {
+            width: 100%;
+            height: 380px;
+            background-image: url('pic1.jpg');
+            background-size: cover;
+            background-position: center;
+            
+            /* The Magic Mask */
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            
+            /* THE DENSITY FIXES */
+            font-size: 4px;           /* Very small font = more detail */
+            line-height: 0.8;         /* Rows are practically touching */
+            letter-spacing: -0.5px;   /* Squish letters together */
+            word-break: break-all;    /* FORCES the text to fill every gap */
+            text-align: justify;      /* Makes the edges perfectly straight */
+            
+            font-weight: 900;
+            /* text-transform: uppercase; */
+            overflow: hidden;
+            user-select: none;
+        }
+
+        .controls {
+            margin-top: 20px;
+        }
+
+        .song-title {
+            margin: 0 0 10px 0;
+            color: #cecece;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .play-btn {
+            background: #ffffff;
+            color: rgb(0, 0, 0);
+            border: none;
+            padding: 10px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 12px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .play-btn:hover {
+            background: #ff4d4d;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="polaroid">
+    <div id="photo-area"></div>
+    
+    <div class="controls">
+        <p class="song-title">HER — JVKE</p>
+        <button class="play-btn" id="musicBtn">Play Song ♫</button>
+    </div>
+</div>
+
+<audio id="myAudio" loop>
+    <source src="JVKE - her.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    const photoArea = document.getElementById('photo-area');
+    
+    // Using BACKTICKS (``) allows for multi-line strings!
+    const lyrics = `(hold me close) Look me dead in my eyes (Dead in my eyes) til the day that i die (Dead inside) i just wanna feel alive (With you im alive With you I’m alive) Fell in love but it left me lonely Tried to trust but it burned me slowly I didn’t know what I was looking for Til i found her I found her Without her I'm a mess There was nothing bout that love that made sense I was stressed til i found her I've run for many miles trying to find love From a woman that could love me & never leave my side And i’ve run for many miles Trying to get away from the things i'm afraid of And everything inside You say that “we’re already done”, But what does that even mean? You tell me to open my eyes Thank God it was just a dream I guess thats how you know that its love When you’re scared to death they’ll leave Just say that you'll never leave, never leave baby `;
+
+    function fillWithLyrics() {
+        // We add text until the content is taller than the box
+        // We add a little extra to ensure no white gaps at the bottom
+        while (photoArea.scrollHeight < photoArea.offsetHeight + 50) {
+            photoArea.innerText += " " + lyrics;
+        }
+    }
+
+    const audio = document.getElementById('myAudio');
+    const btn = document.getElementById('musicBtn');
+
+    btn.addEventListener('click', () => {
+        if (audio.paused) {
+            audio.play();
+            btn.innerText = "Pause ||";
+        } else {
+            audio.pause();
+            btn.innerText = "Play Song ♫";
+        }
+    });
+
+    // Execute the fill
+    fillWithLyrics();
+</script>
+
+</body>
+</html>
